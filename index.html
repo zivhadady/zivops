@@ -2,214 +2,275 @@
 layout: default
 title: Ziv Hadady | DevOps & Cloud Infrastructure Engineer
 ---
+<!-- Hero -->
 <section class="hero" id="about">
-    <div class="hero-content">
-        <div class="hero-badge-wrap">
-            <span class="hero-badge">
-                <span class="badge-dot"></span> Available for DevOps & Cloud Opportunities
-            </span>
-            <span class="location-badge">
-                <i class="fas fa-map-marker-alt"></i> Tel Aviv-Yafo, Israel
-            </span>
+    <div class="hero-copy">
+        <div class="hero-badges">
+            <span class="badge badge-ok"><span class="status-dot" aria-hidden="true"></span> Open to DevOps &amp; Cloud roles</span>
+            <span class="badge"><i class="fas fa-location-dot" aria-hidden="true"></i> Tel Aviv-Yafo, Israel</span>
         </div>
 
-        <h1 class="hero-title">Ziv <span class="gradient-text">Hadady</span></h1>
-        <p class="subtitle"><i class="fas fa-terminal"></i> DevOps & Cloud Infrastructure Engineer</p>
+        <h1 class="hero-title">Ziv Hadady</h1>
+        <p class="hero-role mono"><span class="accent">&gt;</span> DevOps &amp; Cloud Infrastructure Engineer</p>
 
-        <p class="summary-text">DevOps and Cloud Infrastructure Engineer with 6+ years of experience supporting business-critical production environments across Microsoft Azure, AWS, and on-premises infrastructure. Hands-on with AWS EC2, EKS, and S3; Kubernetes, Terraform, Jenkins, Argo CD, Ansible/AWX, Python, Bash, Grafana, and Prometheus. Experienced in hybrid-cloud migrations, CI/CD, infrastructure automation, security, monitoring, and cost governance, with practical work on AI-assisted operations, RAG, and agent workflows.</p>
+        <p class="hero-summary">6+ years running business-critical production across <strong>Azure</strong>, <strong>AWS</strong> and on-prem. I build infrastructure that is automated, observable and <strong>secure by default</strong>: Kubernetes, Terraform, Argo CD, Ansible/AWX and Python, with least-privilege access and gated, repeatable delivery.</p>
 
-        <!-- Fast Contact Links Bar -->
-        <div class="contact-fast-links">
-            <a href="mailto:zhadady@gmail.com" class="fast-link-item">
-                <i class="fas fa-envelope"></i> zhadady@gmail.com
-            </a>
-            <a href="https://www.linkedin.com/in/ziv-hadady-794aaa19a/" target="_blank" rel="noopener noreferrer" class="fast-link-item">
-                <i class="fab fa-linkedin"></i> LinkedIn Profile
-            </a>
-            <a href="https://github.com/zivhadady" target="_blank" rel="noopener noreferrer" class="fast-link-item">
-                <i class="fab fa-github"></i> GitHub
-            </a>
-        </div>
+        <ul class="hero-principles" aria-label="Engineering principles">
+            <li><i class="fas fa-user-lock" aria-hidden="true"></i> Least privilege</li>
+            <li><i class="fas fa-code-branch" aria-hidden="true"></i> Everything as code</li>
+            <li><i class="fas fa-filter" aria-hidden="true"></i> Gated releases</li>
+            <li><i class="fas fa-eye" aria-hidden="true"></i> Observable by default</li>
+        </ul>
 
         <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary"><i class="fas fa-layer-group"></i> Explore Projects</a>
-            <a href="#skills" class="btn btn-secondary"><i class="fas fa-cubes"></i> Technical Skills</a>
-            <a href="#experience" class="btn btn-secondary"><i class="fas fa-briefcase"></i> Experience</a>
+            <a href="#projects" class="btn btn-primary"><i class="fas fa-layer-group" aria-hidden="true"></i> View projects</a>
+            <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane" aria-hidden="true"></i> Get in touch</a>
         </div>
 
-        <div class="terminal">
-            <div class="terminal-header">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-                <span class="title">ziv@cloud-infra:~</span>
+        <div class="hero-links">
+            <a href="mailto:zhadady@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> zhadady@gmail.com</a>
+            <a href="https://www.linkedin.com/in/ziv-hadady-794aaa19a/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+            <a href="https://github.com/zivhadady" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+        </div>
+    </div>
+
+    <div class="terminal" aria-label="Animated terminal introduction">
+        <div class="terminal-header">
+            <span class="dot red" aria-hidden="true"></span>
+            <span class="dot yellow" aria-hidden="true"></span>
+            <span class="dot green" aria-hidden="true"></span>
+            <span class="terminal-title mono"><i class="fas fa-lock" aria-hidden="true"></i> ziv@secure-infra: ~</span>
+        </div>
+        <div class="terminal-body mono" id="terminal-body">
+            <p><span class="prompt">$</span> whoami</p>
+            <p class="output">ziv &mdash; DevOps &amp; Cloud Infrastructure Engineer</p>
+            <p><span class="prompt">$</span> cat principles.yaml</p>
+            <p class="output">access: least-privilege<br>infra: as-code<br>delivery: gated<br>secrets: never-in-git</p>
+        </div>
+    </div>
+</section>
+
+<!-- Secure delivery pipeline -->
+<section class="pipeline-section" id="pipeline">
+    <div class="section-head">
+        <span class="section-tag mono">// how I ship</span>
+        <h2 class="section-title">Secure Delivery Pipeline</h2>
+        <p class="section-lead">Security is a stage in the pipeline, not a review at the end. This is the reference flow I design for: every change is versioned, checked and gated before it reaches production.</p>
+    </div>
+
+    <ol class="pipeline">
+        <li class="stage">
+            <span class="stage-num mono">01</span>
+            <span class="stage-icon"><i class="fas fa-code-commit" aria-hidden="true"></i></span>
+            <h3>Commit</h3>
+            <p>Branch protection, required reviews, IaC in Git</p>
+        </li>
+        <li class="stage">
+            <span class="stage-num mono">02</span>
+            <span class="stage-icon"><i class="fas fa-vial-circle-check" aria-hidden="true"></i></span>
+            <h3>Build &amp; Test</h3>
+            <p>Automated tests in Jenkins, GitLab CI or Azure DevOps</p>
+        </li>
+        <li class="stage">
+            <span class="stage-num mono">03</span>
+            <span class="stage-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
+            <h3>Scan</h3>
+            <p>Container image scanning before anything ships</p>
+        </li>
+        <li class="stage">
+            <span class="stage-num mono">04</span>
+            <span class="stage-icon"><i class="fas fa-file-shield" aria-hidden="true"></i></span>
+            <h3>SBOM</h3>
+            <p>Generated per build for supply-chain visibility</p>
+        </li>
+        <li class="stage">
+            <span class="stage-num mono">05</span>
+            <span class="stage-icon"><i class="fas fa-dharmachakra" aria-hidden="true"></i></span>
+            <h3>Deploy</h3>
+            <p>Argo CD GitOps with smoke tests and approval gates</p>
+        </li>
+        <li class="stage">
+            <span class="stage-num mono">06</span>
+            <span class="stage-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+            <h3>Observe</h3>
+            <p>Prometheus, Grafana and RCA close the loop</p>
+        </li>
+    </ol>
+
+    <div class="controls-grid">
+        <div class="control">
+            <i class="fas fa-id-badge" aria-hidden="true"></i>
+            <div>
+                <h3>Identity &amp; Access</h3>
+                <p>Azure RBAC, Entra ID, Active Directory, SSO, Kubernetes RBAC and scoped IAM boundaries.</p>
             </div>
-            <div class="terminal-body" id="terminal-body">
-                <noscript>
-                    <p><span class="prompt">$</span> whoami</p>
-                    <p class="output">ziv - DevOps & Cloud Infrastructure Engineer (Tel Aviv-Yafo)</p>
-                    <p><span class="prompt">$</span> git clone <a href="https://github.com/zivhadady/zivops" target="_blank" rel="noopener noreferrer" class="terminal-link">https://github.com/zivhadady/zivops.git</a></p>
-                    <p class="output">Cloning into 'zivops'...</p>
-                </noscript>
+        </div>
+        <div class="control">
+            <i class="fas fa-network-wired" aria-hidden="true"></i>
+            <div>
+                <h3>Network Security</h3>
+                <p>Segmented VNets and VPCs, VPN gateways, Transit Gateway, Check Point and SSL/TLS.</p>
+            </div>
+        </div>
+        <div class="control">
+            <i class="fas fa-user-check" aria-hidden="true"></i>
+            <div>
+                <h3>Human in the Loop</h3>
+                <p>AI-driven operations keep approval steps, token controls and monitoring on every action.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Technical Skills Section -->
+<!-- Technical Skills -->
 <section class="skills" id="skills">
-    <div class="section-header-wrap">
-        <span class="section-tag">Core Competencies</span>
-        <h2 class="section-title"><i class="fas fa-cubes"></i> Technical Skills</h2>
+    <div class="section-head">
+        <span class="section-tag mono">// core competencies</span>
+        <h2 class="section-title">Technical Stack</h2>
     </div>
 
     <div class="skills-grid">
-        <div class="skill-card">
-            <div class="skill-card-top">
-                <div class="skill-icon-wrap"><i class="fab fa-microsoft"></i></div>
+        <div class="card skill-card">
+            <div class="card-top">
+                <span class="icon-box"><i class="fas fa-cloud" aria-hidden="true"></i></span>
                 <h3>Cloud Platforms</h3>
             </div>
-            <div class="skill-pills">
-                <span class="skill-pill">Microsoft Azure</span>
-                <span class="skill-pill">AWS (EC2, EKS, S3, VPC, ALB, IAM)</span>
-                <span class="skill-pill">VNets & Subnets</span>
-                <span class="skill-pill">Entra ID</span>
-                <span class="skill-pill">Budgets & Cost Management</span>
+            <div class="pills">
+                <span>Microsoft Azure</span>
+                <span>AWS (EC2, EKS, S3, VPC, ALB, IAM)</span>
+                <span>VNets &amp; Subnets</span>
+                <span>Entra ID</span>
+                <span>Budgets &amp; Cost Management</span>
             </div>
         </div>
 
-        <div class="skill-card">
-            <div class="skill-card-top">
-                <div class="skill-icon-wrap"><i class="fas fa-dharmachakra"></i></div>
-                <h3>Containers and GitOps</h3>
+        <div class="card skill-card">
+            <div class="card-top">
+                <span class="icon-box"><i class="fas fa-dharmachakra" aria-hidden="true"></i></span>
+                <h3>Containers &amp; GitOps</h3>
             </div>
-            <div class="skill-pills">
-                <span class="skill-pill">Docker</span>
-                <span class="skill-pill">Kubernetes</span>
-                <span class="skill-pill">Helm</span>
-                <span class="skill-pill">RBAC</span>
-                <span class="skill-pill">HPA</span>
-                <span class="skill-pill">Argo CD</span>
-                <span class="skill-pill">Rancher</span>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-card-top">
-                <div class="skill-icon-wrap"><i class="fas fa-code-branch"></i></div>
-                <h3>CI/CD & Infrastructure as Code</h3>
-            </div>
-            <div class="skill-pills">
-                <span class="skill-pill">Jenkins</span>
-                <span class="skill-pill">GitLab CI</span>
-                <span class="skill-pill">Azure DevOps</span>
-                <span class="skill-pill">Terraform</span>
-                <span class="skill-pill">Ansible / AWX</span>
-                <span class="skill-pill">CloudFormation</span>
-                <span class="skill-pill">Git</span>
+            <div class="pills">
+                <span>Docker</span>
+                <span>Kubernetes</span>
+                <span>Helm</span>
+                <span>RBAC</span>
+                <span>HPA</span>
+                <span>Argo CD</span>
+                <span>Rancher</span>
             </div>
         </div>
 
-        <div class="skill-card">
-            <div class="skill-card-top">
-                <div class="skill-icon-wrap"><i class="fab fa-python"></i></div>
-                <h3>Programming and Automation</h3>
+        <div class="card skill-card">
+            <div class="card-top">
+                <span class="icon-box"><i class="fas fa-code-branch" aria-hidden="true"></i></span>
+                <h3>CI/CD &amp; Infrastructure as Code</h3>
             </div>
-            <div class="skill-pills">
-                <span class="skill-pill">Python</span>
-                <span class="skill-pill">Boto3</span>
-                <span class="skill-pill">Requests</span>
-                <span class="skill-pill">Automation Tooling</span>
-                <span class="skill-pill">Bash</span>
-                <span class="skill-pill">PowerShell</span>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-card-top">
-                <div class="skill-icon-wrap"><i class="fas fa-chart-line"></i></div>
-                <h3>Observability and FinOps</h3>
-            </div>
-            <div class="skill-pills">
-                <span class="skill-pill">Prometheus</span>
-                <span class="skill-pill">Grafana</span>
-                <span class="skill-pill">Elasticsearch</span>
-                <span class="skill-pill">Kibana</span>
-                <span class="skill-pill">CloudWatch</span>
-                <span class="skill-pill">Datadog</span>
-                <span class="skill-pill">RCA</span>
-                <span class="skill-pill">Cloud Cost Optimization</span>
+            <div class="pills">
+                <span>Jenkins</span>
+                <span>GitLab CI</span>
+                <span>Azure DevOps</span>
+                <span>Terraform</span>
+                <span>Ansible / AWX</span>
+                <span>CloudFormation</span>
+                <span>Git</span>
             </div>
         </div>
 
-        <div class="skill-card">
-            <div class="skill-card-top">
-                <div class="skill-icon-wrap"><i class="fas fa-brain"></i></div>
-                <h3>AI and Data</h3>
+        <div class="card skill-card card-security">
+            <div class="card-top">
+                <span class="icon-box"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+                <h3>Networking &amp; Security</h3>
             </div>
-            <div class="skill-pills">
-                <span class="skill-pill">RAG Pipelines</span>
-                <span class="skill-pill">AI Agents</span>
-                <span class="skill-pill">LangChain</span>
-                <span class="skill-pill">pgvector</span>
-                <span class="skill-pill">Pinecone</span>
-                <span class="skill-pill">Semantic Retrieval</span>
-                <span class="skill-pill">MongoDB</span>
-                <span class="skill-pill">Amazon RDS</span>
-                <span class="skill-pill">SQL</span>
+            <div class="pills">
+                <span>TCP/IP &amp; DNS</span>
+                <span>VPN</span>
+                <span>VPC Peering</span>
+                <span>Transit Gateway</span>
+                <span>Active Directory</span>
+                <span>Check Point</span>
+                <span>Cisco &amp; Juniper</span>
+                <span>SSL/TLS</span>
             </div>
         </div>
 
-        <div class="skill-card">
-            <div class="skill-card-top">
-                <div class="skill-icon-wrap"><i class="fas fa-shield-alt"></i></div>
-                <h3>Networking and Security</h3>
+        <div class="card skill-card">
+            <div class="card-top">
+                <span class="icon-box"><i class="fab fa-python" aria-hidden="true"></i></span>
+                <h3>Programming &amp; Automation</h3>
             </div>
-            <div class="skill-pills">
-                <span class="skill-pill">TCP/IP & DNS</span>
-                <span class="skill-pill">VPN</span>
-                <span class="skill-pill">VPC Peering</span>
-                <span class="skill-pill">Transit Gateway</span>
-                <span class="skill-pill">Active Directory</span>
-                <span class="skill-pill">Check Point</span>
-                <span class="skill-pill">Cisco & Juniper</span>
-                <span class="skill-pill">SSL/TLS</span>
+            <div class="pills">
+                <span>Python</span>
+                <span>Boto3</span>
+                <span>Requests</span>
+                <span>Automation Tooling</span>
+                <span>Bash</span>
+                <span>PowerShell</span>
+            </div>
+        </div>
+
+        <div class="card skill-card">
+            <div class="card-top">
+                <span class="icon-box"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+                <h3>Observability &amp; FinOps</h3>
+            </div>
+            <div class="pills">
+                <span>Prometheus</span>
+                <span>Grafana</span>
+                <span>Elasticsearch</span>
+                <span>Kibana</span>
+                <span>CloudWatch</span>
+                <span>Datadog</span>
+                <span>RCA</span>
+                <span>Cloud Cost Optimization</span>
+            </div>
+        </div>
+
+        <div class="card skill-card">
+            <div class="card-top">
+                <span class="icon-box"><i class="fas fa-brain" aria-hidden="true"></i></span>
+                <h3>AI &amp; Data</h3>
+            </div>
+            <div class="pills">
+                <span>RAG Pipelines</span>
+                <span>AI Agents</span>
+                <span>LangChain</span>
+                <span>pgvector</span>
+                <span>Pinecone</span>
+                <span>Semantic Retrieval</span>
+                <span>MongoDB</span>
+                <span>Amazon RDS</span>
+                <span>SQL</span>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Selected Technical Projects Section -->
+<!-- Projects -->
 <section class="projects" id="projects">
-    <div class="section-header-wrap">
-        <span class="section-tag">Portfolio Work</span>
-        <h2 class="section-title"><i class="fas fa-network-wired"></i> Selected Technical Projects</h2>
+    <div class="section-head">
+        <span class="section-tag mono">// portfolio work</span>
+        <h2 class="section-title">Selected Projects</h2>
     </div>
 
     <div class="projects-grid">
-        <div class="glass-card project-card">
-            <div class="project-header">
-                <span class="project-badge">AI & Agents</span>
+        <article class="card project-card project-featured">
+            <span class="project-badge mono"><i class="fas fa-shield-halved" aria-hidden="true"></i> DevSecOps</span>
+            <h3>Secure CI/CD Delivery Pipeline</h3>
+            <p>Designed a reference delivery pipeline covering automated tests, SBOM generation, container image scanning, smoke tests and Argo CD deployment gates. Applied Git branch protection and review controls to support safer, repeatable releases.</p>
+            <div class="tags mono">
+                <span>CI/CD</span>
+                <span>SBOM Generation</span>
+                <span>Image Scanning</span>
+                <span>Argo CD</span>
+                <span>Branch Protection</span>
             </div>
-            <h3>AI Agents and RAG Systems Platform</h3>
-            <p>Designed and piloted a Retrieval-Augmented Generation architecture and autonomous agent workflows using Python, LangChain, pgvector/Pinecone and semantic retrieval. Containerized runtime components and explored secure IAM role delegation for operational automation.</p>
-            <div class="tech-tags">
-                <span>Python</span>
-                <span>LangChain</span>
-                <span>pgvector</span>
-                <span>Pinecone</span>
-                <span>Docker</span>
-                <span>IAM</span>
-            </div>
-        </div>
+        </article>
 
-        <div class="glass-card project-card">
-            <div class="project-header">
-                <span class="project-badge">GitOps & IaC</span>
-            </div>
-            <h3>Multi-Node Kubernetes & GitOps Infrastructure</h3>
+        <article class="card project-card">
+            <span class="project-badge mono">GitOps &amp; IaC</span>
+            <h3>Multi-Node Kubernetes &amp; GitOps Infrastructure</h3>
             <p>Provisioned an Ubuntu Kubernetes environment on VMware vSphere with Terraform and Ansible; integrated Rancher, Argo CD, Helm and RBAC to simulate enterprise GitOps delivery and access-control workflows.</p>
-            <div class="tech-tags">
+            <div class="tags mono">
                 <span>Kubernetes</span>
                 <span>Terraform</span>
                 <span>Ansible</span>
@@ -217,31 +278,54 @@ title: Ziv Hadady | DevOps & Cloud Infrastructure Engineer
                 <span>Argo CD</span>
                 <span>VMware vSphere</span>
             </div>
-        </div>
+        </article>
 
-        <div class="glass-card project-card">
-            <div class="project-header">
-                <span class="project-badge">Cloud & FinOps</span>
+        <article class="card project-card">
+            <span class="project-badge mono">AI &amp; Agents</span>
+            <h3>AI Agents and RAG Systems Platform</h3>
+            <p>Designed and piloted a Retrieval-Augmented Generation architecture and autonomous agent workflows using Python, LangChain, pgvector/Pinecone and semantic retrieval. Containerized runtime components and explored secure IAM role delegation for operational automation.</p>
+            <div class="tags mono">
+                <span>Python</span>
+                <span>LangChain</span>
+                <span>pgvector</span>
+                <span>Pinecone</span>
+                <span>Docker</span>
+                <span>IAM</span>
             </div>
+        </article>
+
+        <article class="card project-card">
+            <span class="project-badge mono">Serverless AI</span>
+            <h3>AI Ticket Handler &amp; Operations Agent</h3>
+            <p>Designed a serverless AWS Lambda and RAG architecture to classify IT requests, retrieve approved solutions and draft responses. Defined token controls, monitoring, IAM boundaries and human approval for operational actions.</p>
+            <div class="tags mono">
+                <span>AWS Lambda</span>
+                <span>RAG</span>
+                <span>Python</span>
+                <span>IAM Boundaries</span>
+                <span>Token Controls</span>
+            </div>
+        </article>
+
+        <article class="card project-card">
+            <span class="project-badge mono">Cloud &amp; FinOps</span>
             <h3>AWS Automation and FinOps Sandboxes</h3>
             <p>Built hands-on EKS and S3 lab environments and Python/Boto3 automation for EBS and snapshot inventory, cost-pruning workflows and storage lifecycle controls. Practiced EC2, VPC, ALB and IAM architecture patterns.</p>
-            <div class="tech-tags">
+            <div class="tags mono">
                 <span>AWS EKS</span>
                 <span>Python / Boto3</span>
-                <span>S3 & EBS</span>
+                <span>S3 &amp; EBS</span>
                 <span>FinOps</span>
                 <span>IAM</span>
                 <span>ALB</span>
             </div>
-        </div>
+        </article>
 
-        <div class="glass-card project-card">
-            <div class="project-header">
-                <span class="project-badge">Data Systems</span>
-            </div>
+        <article class="card project-card">
+            <span class="project-badge mono">Data Systems</span>
             <h3>Database Reliability Labs</h3>
             <p>Practiced MongoDB replica sets, sharding, WiredTiger cache and oplog analysis, including migration planning and high-availability troubleshooting. Worked with Amazon RDS and SQL fundamentals for application infrastructure scenarios.</p>
-            <div class="tech-tags">
+            <div class="tags mono">
                 <span>MongoDB</span>
                 <span>Amazon RDS</span>
                 <span>Sharding</span>
@@ -249,58 +333,28 @@ title: Ziv Hadady | DevOps & Cloud Infrastructure Engineer
                 <span>SQL</span>
                 <span>High Availability</span>
             </div>
-        </div>
-
-        <div class="glass-card project-card">
-            <div class="project-header">
-                <span class="project-badge">DevSecOps</span>
-            </div>
-            <h3>Secure CI/CD Delivery Pipeline</h3>
-            <p>Designed a reference delivery pipeline covering automated tests, SBOM generation, container image scanning, smoke tests and Argo CD deployment gates. Applied Git branch protection and review controls to support safer, repeatable releases.</p>
-            <div class="tech-tags">
-                <span>CI/CD</span>
-                <span>SBOM Generation</span>
-                <span>Image Scanning</span>
-                <span>Argo CD</span>
-                <span>Branch Protection</span>
-            </div>
-        </div>
-
-        <div class="glass-card project-card">
-            <div class="project-header">
-                <span class="project-badge">Serverless AI</span>
-            </div>
-            <h3>AI Ticket Handler & Operations Agent</h3>
-            <p>Designed a serverless AWS Lambda and RAG architecture to classify IT requests, retrieve approved solutions and draft responses. Defined token controls, monitoring, IAM boundaries and human approval for operational actions.</p>
-            <div class="tech-tags">
-                <span>AWS Lambda</span>
-                <span>RAG</span>
-                <span>Python</span>
-                <span>IAM Boundaries</span>
-                <span>Token Controls</span>
-            </div>
-        </div>
+        </article>
     </div>
 </section>
 
-<!-- Professional Experience Section -->
+<!-- Experience -->
 <section class="experience" id="experience">
-    <div class="section-header-wrap">
-        <span class="section-tag">Career Track</span>
-        <h2 class="section-title"><i class="fas fa-briefcase"></i> Professional Experience</h2>
+    <div class="section-head">
+        <span class="section-tag mono">// career track</span>
+        <h2 class="section-title">Professional Experience</h2>
     </div>
 
-    <div class="experience-list">
-        <div class="glass-card experience-card">
-            <div class="card-header">
-                <div class="role-info">
-                    <h3>System & DevOps Engineer</h3>
-                    <div class="role-meta">
-                        <span class="company-name"><i class="fas fa-building"></i> Blue Ocean</span>
-                        <span class="location-tag"><i class="fas fa-map-marker-alt"></i> Tel Aviv, Israel</span>
+    <ol class="timeline">
+        <li class="card timeline-item">
+            <div class="timeline-head">
+                <div>
+                    <h3>System &amp; DevOps Engineer</h3>
+                    <div class="role-meta mono">
+                        <span class="company"><i class="fas fa-building" aria-hidden="true"></i> Blue Ocean</span>
+                        <span><i class="fas fa-location-dot" aria-hidden="true"></i> Tel Aviv, Israel</span>
                     </div>
                 </div>
-                <div class="role-date">2025 – 2026</div>
+                <span class="role-date mono">2025 – 2026</span>
             </div>
             <ul>
                 <li>Standardized Git-based infrastructure provisioning with Ansible and AWX, enabling repeatable, version-controlled virtual-machine deployments on Proxmox VE.</li>
@@ -308,18 +362,18 @@ title: Ziv Hadady | DevOps & Cloud Infrastructure Engineer
                 <li>Built declarative GitOps delivery workflows with Argo CD and supported release automation in team and lab environments.</li>
                 <li>Administered and troubleshot Linux infrastructure, Proxmox, VPN gateways and enterprise networking across Cisco, Juniper and MikroTik devices.</li>
             </ul>
-        </div>
+        </li>
 
-        <div class="glass-card experience-card">
-            <div class="card-header">
-                <div class="role-info">
+        <li class="card timeline-item">
+            <div class="timeline-head">
+                <div>
                     <h3>Infrastructure Engineer</h3>
-                    <div class="role-meta">
-                        <span class="company-name"><i class="fas fa-building"></i> Gilat Satellite Networks</span>
-                        <span class="location-tag"><i class="fas fa-map-marker-alt"></i> Petah Tikva, Israel</span>
+                    <div class="role-meta mono">
+                        <span class="company"><i class="fas fa-building" aria-hidden="true"></i> Gilat Satellite Networks</span>
+                        <span><i class="fas fa-location-dot" aria-hidden="true"></i> Petah Tikva, Israel</span>
                     </div>
                 </div>
-                <div class="role-date">2021 – 2025</div>
+                <span class="role-date mono">2021 – 2025</span>
             </div>
             <ul>
                 <li>Led an enterprise migration to Microsoft Azure, including cloud network planning, resource governance, budget monitoring and ongoing operations.</li>
@@ -327,155 +381,67 @@ title: Ziv Hadady | DevOps & Cloud Infrastructure Engineer
                 <li>Developed PowerShell, Ansible and Git automation to standardize server administration, platform migrations and operating-system patching.</li>
                 <li>Administered Active Directory, SSO and Azure RBAC roles, supporting identity, access control and least-privilege operations.</li>
             </ul>
-        </div>
+        </li>
 
-        <div class="glass-card experience-card">
-            <div class="card-header">
-                <div class="role-info">
-                    <h3>Infrastructure Engineer & System Administrator</h3>
-                    <div class="role-meta">
-                        <span class="company-name"><i class="fas fa-shield-alt"></i> Israeli Military Intelligence</span>
-                        <span class="location-tag"><i class="fas fa-map-marker-alt"></i> Tel Aviv, Israel</span>
+        <li class="card timeline-item">
+            <div class="timeline-head">
+                <div>
+                    <h3>Infrastructure Engineer &amp; System Administrator</h3>
+                    <div class="role-meta mono">
+                        <span class="company"><i class="fas fa-shield-halved" aria-hidden="true"></i> Israeli Military Intelligence</span>
+                        <span><i class="fas fa-location-dot" aria-hidden="true"></i> Tel Aviv, Israel</span>
                     </div>
                 </div>
-                <div class="role-date">2019 – 2021</div>
+                <span class="role-date mono">2019 – 2021</span>
             </div>
             <ul>
                 <li>Collaborated with IT architects to plan, build and support highly available infrastructure for mission-critical production systems.</li>
                 <li>Implemented automated application monitoring and post-deployment operational processes to improve incident detection and troubleshooting consistency.</li>
             </ul>
-        </div>
-    </div>
+        </li>
+    </ol>
 </section>
 
-<!-- Education & Languages Section -->
+<!-- Education & Languages -->
 <section class="education-section" id="education">
-    <div class="section-header-wrap">
-        <span class="section-tag">Academic & Communication</span>
-        <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education & Languages</h2>
+    <div class="section-head">
+        <span class="section-tag mono">// academic &amp; communication</span>
+        <h2 class="section-title">Education &amp; Languages</h2>
     </div>
 
     <div class="education-grid">
-        <div class="edu-card">
-            <div class="edu-icon-wrap"><i class="fas fa-university"></i></div>
+        <div class="card edu-card">
+            <span class="icon-box"><i class="fas fa-building-columns" aria-hidden="true"></i></span>
             <h3>B.Sc. in Computer Science</h3>
-            <div class="edu-sub">Student &bull; Holon Institute of Technology (HIT)</div>
+            <div class="edu-sub mono">Student &middot; Holon Institute of Technology (HIT)</div>
             <p>Undergraduate studies focusing on computer science foundations, systems architecture, data structures, algorithms, and software engineering principles.</p>
         </div>
 
-        <div class="edu-card">
-            <div class="edu-icon-wrap"><i class="fas fa-language"></i></div>
+        <div class="card edu-card">
+            <span class="icon-box"><i class="fas fa-language" aria-hidden="true"></i></span>
             <h3>Languages</h3>
-            <div class="edu-sub">Multilingual Communication</div>
+            <div class="edu-sub mono">Multilingual Communication</div>
             <p><strong>Hebrew:</strong> Native proficiency<br><strong>English:</strong> Fluent professional proficiency</p>
         </div>
     </div>
 </section>
 
-<!-- Connect / Contact Section -->
+<!-- Contact -->
 <section class="connect-section" id="contact">
     <div class="connect-card">
-        <h2>Let's Build Reliable Systems</h2>
+        <span class="section-tag mono">// open a secure channel</span>
+        <h2>Let's build reliable, secure systems</h2>
         <p>Interested in collaborating, discussing cloud architectures, or exploring DevOps and Cloud Infrastructure opportunities? Let's connect.</p>
-        
+
         <div class="connect-buttons">
-            <a href="mailto:zhadady@gmail.com" class="btn btn-primary">
-                <i class="fas fa-envelope"></i> Email Me
-            </a>
-            <a href="https://www.linkedin.com/in/ziv-hadady-794aaa19a/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                <i class="fab fa-linkedin"></i> LinkedIn
-            </a>
-            <a href="https://github.com/zivhadady" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                <i class="fab fa-github"></i> GitHub
-            </a>
+            <a href="mailto:zhadady@gmail.com" class="btn btn-primary"><i class="fas fa-envelope" aria-hidden="true"></i> Email me</a>
+            <a href="https://www.linkedin.com/in/ziv-hadady-794aaa19a/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+            <a href="https://github.com/zivhadady" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
         </div>
 
-        <div class="connect-details">
-            <div class="connect-detail-item">
-                <i class="fas fa-envelope"></i> <a href="mailto:zhadady@gmail.com">zhadady@gmail.com</a>
-            </div>
-            <div class="connect-detail-item">
-                <i class="fas fa-map-marker-alt"></i> Tel Aviv-Yafo, Israel
-            </div>
+        <div class="connect-details mono">
+            <span><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:zhadady@gmail.com">zhadady@gmail.com</a></span>
+            <span><i class="fas fa-location-dot" aria-hidden="true"></i> Tel Aviv-Yafo, Israel</span>
         </div>
     </div>
 </section>
-
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const terminalBody = document.getElementById("terminal-body");
-        if (!terminalBody) return;
-
-        const lines = [
-            { type: "input", text: "whoami" },
-            { type: "output", text: "ziv - DevOps & Cloud Infrastructure Engineer (Tel Aviv-Yafo)" },
-            { type: "input", text: "cat telemetry.json" },
-            { type: "output", text: "{\n  \"experience\": \"6+ years\",\n  \"cloud\": [\"Microsoft Azure\", \"AWS (EKS, EC2, S3)\"],\n  \"gitops\": [\"Kubernetes\", \"Argo CD\", \"Helm\"],\n  \"iac\": [\"Terraform\", \"Ansible/AWX\"],\n  \"ai_ops\": [\"RAG Pipelines\", \"LangChain\", \"pgvector\"]\n}" },
-            { type: "input", text: "git clone https://github.com/zivhadady/zivops.git" },
-            { type: "output", text: "Cloning into 'zivops'...\nremote: Enumerating objects: 120, done.\nremote: Counting objects: 100% (120/120), done.\nremote: Compressing objects: 100% (85/85), done.\nReceiving objects: 100% (120/120), done.\nResolving deltas: 100% (60/60), done." },
-            { type: "input", text: "clear" }
-        ];
-
-        let lineIndex = 0;
-
-        function typeInput(text, callback) {
-            const p = document.createElement("p");
-            p.innerHTML = '<span class="prompt">$</span> <span class="typed-text"></span><span class="terminal-cursor">_</span>';
-            terminalBody.appendChild(p);
-            const textSpan = p.querySelector(".typed-text");
-            const cursor = p.querySelector(".terminal-cursor");
-
-            let charIndex = 0;
-            function typeChar() {
-                if (charIndex < text.length) {
-                    textSpan.textContent += text[charIndex];
-                    charIndex++;
-                    setTimeout(typeChar, 35 + Math.random() * 45);
-                } else {
-                    cursor.remove();
-                    callback();
-                }
-            }
-            typeChar();
-        }
-
-        function printOutput(text, callback) {
-            const p = document.createElement("p");
-            p.className = "output";
-            let processedText = text.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="terminal-link">$1</a>');
-            p.innerHTML = processedText.replace(/\n/g, "<br>");
-            terminalBody.appendChild(p);
-            setTimeout(callback, 800);
-        }
-
-        function runTerminal() {
-            if (lineIndex >= lines.length) {
-                setTimeout(() => {
-                    terminalBody.innerHTML = "";
-                    lineIndex = 0;
-                    runTerminal();
-                }, 6000);
-                return;
-            }
-
-            const currentLine = lines[lineIndex];
-            lineIndex++;
-
-            if (currentLine.type === "input") {
-                if (currentLine.text === "clear") {
-                    setTimeout(() => {
-                        terminalBody.innerHTML = "";
-                        runTerminal();
-                    }, 2500);
-                } else {
-                    typeInput(currentLine.text, runTerminal);
-                }
-            } else {
-                printOutput(currentLine.text, runTerminal);
-            }
-            terminalBody.scrollTop = terminalBody.scrollHeight;
-        }
-
-        runTerminal();
-    });
-</script>
