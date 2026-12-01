@@ -4,6 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Defense in depth: GitHub Pages cannot set response headers, so the policy ships as meta tags. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#05080d">
     <meta name="description" content="{{ page.description | default: site.description }}">
     <meta name="author" content="{{ site.author }}">
 
@@ -11,42 +16,51 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/zivops.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="{{ site.baseurl }}/assets/js/zivops.js" defer></script>
 </head>
 
 <body>
-    <div class="background-grid"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="background-grid" aria-hidden="true"></div>
 
-    <nav class="glass-nav">
-        <div class="nav-brand">
-            <a href="#about" class="logo" style="text-decoration: none;">
-                <i class="fas fa-terminal"></i> ZivOps
+    <header class="topbar">
+        <nav class="nav" aria-label="Primary">
+            <a href="#about" class="logo">
+                <span class="logo-mark" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
+                <span>Ziv<span class="logo-accent">Ops</span></span>
             </a>
-            <div class="system-status">
-                <span class="pulse"></span> System Operational
+            <div class="nav-links">
+                <a href="#pipeline">Pipeline</a>
+                <a href="#skills">Stack</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
             </div>
-        </div>
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#skills">Tech Stack</a>
-            <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
-            <a href="https://github.com/zivhadady" target="_blank" rel="noopener noreferrer" class="nav-cta">
-                <i class="fab fa-github"></i> GitHub
-            </a>
-        </div>
-    </nav>
+            <div class="nav-status" title="Content-Security-Policy and SRI are enforced on this page">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="mono">csp: enforced</span>
+            </div>
+        </nav>
+    </header>
 
-    <main>
+    <main id="main">
         {{ content }}
     </main>
 
-    <footer>
-        <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author }} &bull; DevOps & Cloud Infrastructure Engineer &bull; {{ site.location }}</p>
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author }} &middot; DevOps &amp; Cloud Infrastructure Engineer &middot; {{ site.location }}</p>
+            <p class="mono footer-meta">
+                <i class="fas fa-lock" aria-hidden="true"></i> Built by GitHub Actions &middot; links validated before deploy &middot;
+                <a href="https://github.com/zivhadady/zivops" target="_blank" rel="noopener noreferrer">source</a>
+            </p>
+        </div>
     </footer>
 </body>
 
