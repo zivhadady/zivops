@@ -10,7 +10,7 @@ title: Ziv Hadady | DevOps & Cloud Infrastructure Engineer
             <span class="badge"><i class="fas fa-location-dot" aria-hidden="true"></i> Tel Aviv-Yafo, Israel</span>
         </div>
 
-        <h1 class="hero-title">Ziv Hadady</h1>
+        <h1 class="hero-title">Ziv <span class="grad-text">Hadady</span></h1>
         <p class="hero-role mono"><span class="accent">&gt;</span> DevOps &amp; Cloud Infrastructure Engineer</p>
 
         <p class="hero-summary">6+ years running business-critical production across <strong>Azure</strong>, <strong>AWS</strong> and on-prem. I build infrastructure that is automated, observable and <strong>secure by default</strong>: Kubernetes, Terraform, Argo CD, Ansible/AWX and Python, with least-privilege access and gated, repeatable delivery.</p>
@@ -39,63 +39,199 @@ title: Ziv Hadady | DevOps & Cloud Infrastructure Engineer
             <span class="dot red" aria-hidden="true"></span>
             <span class="dot yellow" aria-hidden="true"></span>
             <span class="dot green" aria-hidden="true"></span>
-            <span class="terminal-title mono"><i class="fas fa-lock" aria-hidden="true"></i> ziv@secure-infra: ~</span>
+            <span class="terminal-title mono"><i class="fas fa-code-branch" aria-hidden="true"></i> ziv@pipeline: ~/zivops</span>
         </div>
+        <div class="run-bar" aria-hidden="true"><i></i></div>
         <div class="terminal-body mono" id="terminal-body">
-            <p><span class="prompt">$</span> whoami</p>
-            <p class="output">ziv &mdash; DevOps &amp; Cloud Infrastructure Engineer</p>
-            <p><span class="prompt">$</span> cat principles.yaml</p>
-            <p class="output">access: least-privilege<br>infra: as-code<br>delivery: gated<br>secrets: never-in-git</p>
+            <p><span class="prompt">$</span> git push origin feat/pipeline-world</p>
+            <p class="output">PR opened &middot; checks queued</p>
+            <p><span class="prompt">$</span> gh pr checks</p>
+            <p class="output output-ok">&#10003; Build &amp; Validate HTML Links &nbsp;pass</p>
+            <p><span class="prompt">$</span> gh pr merge</p>
+            <p class="output output-ok">&#10003; merged into main &middot; deploy-pages started</p>
         </div>
     </div>
 </section>
 
-<!-- Secure delivery pipeline -->
+<!-- Pipeline world: a draggable map from commit to production -->
 <section class="pipeline-section" id="pipeline">
     <div class="section-head">
         <span class="section-tag mono">// how I ship</span>
-        <h2 class="section-title">Secure Delivery Pipeline</h2>
-        <p class="section-lead">Security is a stage in the pipeline, not a review at the end. This is the reference flow I design for: every change is versioned, checked and gated before it reaches production.</p>
+        <h2 class="section-title">Explore the Pipeline</h2>
+        <p class="section-lead">Drag around the map, or pick a stage, to follow a change from a feature branch through CI, the gates, the merge and into production. The CI, gates and deploy stages show the real pipeline that builds this site. Steps marked <span class="tag-ref mono">reference</span> come from the delivery platforms I design.</p>
     </div>
 
-    <ol class="pipeline">
-        <li class="stage">
-            <span class="stage-num mono">01</span>
-            <span class="stage-icon"><i class="fas fa-code-commit" aria-hidden="true"></i></span>
-            <h3>Commit</h3>
-            <p>Branch protection, required reviews, IaC in Git</p>
-        </li>
-        <li class="stage">
-            <span class="stage-num mono">02</span>
-            <span class="stage-icon"><i class="fas fa-vial-circle-check" aria-hidden="true"></i></span>
-            <h3>Build &amp; Test</h3>
-            <p>Automated tests in Jenkins, GitLab CI or Azure DevOps</p>
-        </li>
-        <li class="stage">
-            <span class="stage-num mono">03</span>
-            <span class="stage-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
-            <h3>Scan</h3>
-            <p>Container image scanning before anything ships</p>
-        </li>
-        <li class="stage">
-            <span class="stage-num mono">04</span>
-            <span class="stage-icon"><i class="fas fa-file-shield" aria-hidden="true"></i></span>
-            <h3>SBOM</h3>
-            <p>Generated per build for supply-chain visibility</p>
-        </li>
-        <li class="stage">
-            <span class="stage-num mono">05</span>
-            <span class="stage-icon"><i class="fas fa-dharmachakra" aria-hidden="true"></i></span>
-            <h3>Deploy</h3>
-            <p>Argo CD GitOps with smoke tests and approval gates</p>
-        </li>
-        <li class="stage">
-            <span class="stage-num mono">06</span>
-            <span class="stage-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
-            <h3>Observe</h3>
-            <p>Prometheus, Grafana and RCA close the loop</p>
-        </li>
-    </ol>
+    <div class="world" data-world>
+        <div class="world-toolbar">
+            <div class="world-tabs" role="toolbar" aria-label="Pipeline stages">
+                <button type="button" class="world-tab" data-target="repo"><span class="mono">01</span> Repo</button>
+                <button type="button" class="world-tab" data-target="ci"><span class="mono">02</span> CI</button>
+                <button type="button" class="world-tab" data-target="gates"><span class="mono">03</span> Gates</button>
+                <button type="button" class="world-tab" data-target="merge"><span class="mono">04</span> Merge</button>
+                <button type="button" class="world-tab" data-target="deploy"><span class="mono">05</span> Deploy</button>
+                <button type="button" class="world-tab" data-target="observe"><span class="mono">06</span> Observe</button>
+            </div>
+            <div class="world-actions">
+                <button type="button" class="world-btn world-tour" data-action="tour" aria-pressed="false"><i class="fas fa-play" aria-hidden="true"></i> <span>Follow a commit</span></button>
+                <button type="button" class="world-btn" data-action="zoom-out" aria-label="Zoom out"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                <button type="button" class="world-btn" data-action="zoom-in" aria-label="Zoom in"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                <button type="button" class="world-btn" data-action="reset" aria-label="Show whole pipeline"><i class="fas fa-expand" aria-hidden="true"></i></button>
+            </div>
+        </div>
+
+        <div class="world-viewport" tabindex="0" aria-label="Pipeline map. Drag or use arrow keys to move, plus and minus to zoom.">
+            <div class="world-canvas">
+                <svg class="world-svg" viewBox="0 0 2640 900" width="2640" height="900" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="g-progress" x1="0" x2="1" y1="0" y2="0">
+                            <stop offset="0" stop-color="#8b5cf6"/>
+                            <stop offset="0.55" stop-color="#22d3ee"/>
+                            <stop offset="1" stop-color="#34d399"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- connectors from cards to lanes -->
+                    <path class="w-link" d="M220 560 V600"/>
+                    <path class="w-link" d="M660 560 V790"/>
+                    <path class="w-link" d="M1100 560 V790"/>
+                    <path class="w-link" d="M1540 560 V600"/>
+                    <path class="w-link" d="M1980 560 V600"/>
+                    <path class="w-link" d="M2420 560 V600"/>
+
+                    <!-- feedback loop -->
+                    <path id="w-loop" class="w-loop" d="M2420 600 C2580 600 2580 860 2420 860 H300 C160 860 130 700 120 600"/>
+                    <text class="w-label w-label-dim" x="1300" y="848">feedback loop: alerts, RCA and lessons become the next commit</text>
+
+                    <!-- git lanes -->
+                    <path id="w-main" class="w-lane w-lane-main" d="M40 600 H1540"/>
+                    <path id="w-feat" class="w-lane w-lane-feat" d="M200 600 C270 600 270 700 340 700 H1400 C1475 700 1470 600 1540 600"/>
+                    <path id="w-fix" class="w-lane w-lane-fix" d="M420 600 C490 600 490 790 560 790 H1380 C1480 790 1480 600 1540 600"/>
+                    <path id="w-prod" class="w-lane w-lane-prod" d="M1540 600 H2600"/>
+
+                    <text class="w-label" x="56" y="584">main</text>
+                    <text class="w-label w-label-feat" x="360" y="686">feat/devsecops-redesign</text>
+                    <text class="w-label w-label-fix" x="580" y="776">feat/pipeline-world</text>
+                    <text class="w-label w-label-prod" x="2040" y="584">main → github-pages</text>
+
+                    <!-- commits -->
+                    <circle class="w-commit" cx="100" cy="600" r="7"/>
+                    <circle class="w-commit" cx="320" cy="600" r="7"/>
+                    <circle class="w-commit w-commit-feat" cx="440" cy="700" r="7"/>
+                    <circle class="w-commit w-commit-feat" cx="900" cy="700" r="7"/>
+                    <circle class="w-commit w-commit-fix" cx="820" cy="790" r="7"/>
+                    <circle class="w-commit w-commit-fix" cx="1260" cy="790" r="7"/>
+
+                    <!-- CI stations -->
+                    <g class="w-ci" transform="translate(660 700)"><rect x="-26" y="-14" width="52" height="28" rx="8"/><text y="5">CI</text></g>
+                    <g class="w-ci" transform="translate(660 790)"><rect x="-26" y="-14" width="52" height="28" rx="8"/><text y="5">CI</text></g>
+
+                    <!-- gates -->
+                    <g class="w-gate" transform="translate(1100 700)"><rect x="-15" y="-15" width="30" height="30" rx="5" transform="rotate(45)"/></g>
+                    <g class="w-gate w-gate-b" transform="translate(1100 790)"><rect x="-15" y="-15" width="30" height="30" rx="5" transform="rotate(45)"/></g>
+                    <g class="w-gate w-gate-c" transform="translate(1760 600)"><rect x="-15" y="-15" width="30" height="30" rx="5" transform="rotate(45)"/></g>
+                    <text class="w-label w-label-dim" x="1730" y="640">env gate</text>
+
+                    <!-- merge, deploy, observe nodes -->
+                    <circle class="w-merge-halo" cx="1540" cy="600" r="30"/>
+                    <circle class="w-merge" cx="1540" cy="600" r="14"/>
+                    <circle class="w-node w-node-deploy" cx="1980" cy="600" r="12"/>
+                    <circle class="w-node w-node-observe" cx="2420" cy="600" r="12"/>
+                    <circle class="w-node w-node-repo" cx="220" cy="600" r="10"/>
+
+                    <!-- moving changes -->
+                    <circle class="w-packet w-packet-feat" r="8"><animateMotion dur="10s" repeatCount="indefinite"><mpath href="#w-feat"/></animateMotion></circle>
+                    <circle class="w-packet w-packet-fix" r="8"><animateMotion dur="13s" repeatCount="indefinite"><mpath href="#w-fix"/></animateMotion></circle>
+                    <circle class="w-packet w-packet-main" r="6"><animateMotion dur="15s" repeatCount="indefinite"><mpath href="#w-main"/></animateMotion></circle>
+                    <circle class="w-packet w-packet-prod" r="9"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#w-prod"/></animateMotion></circle>
+                    <circle class="w-packet w-packet-loop" r="5"><animateMotion dur="18s" repeatCount="indefinite"><mpath href="#w-loop"/></animateMotion></circle>
+                </svg>
+
+                <article class="zone zone-repo" data-zone="repo">
+                    <header><span class="zone-icon"><i class="fab fa-github" aria-hidden="true"></i></span><div><span class="zone-step mono">01 · source</span><h3>Repo is the source of truth</h3></div></header>
+                    <ul>
+                        <li><i class="fas fa-code-branch" aria-hidden="true"></i> Site, workflows and rules all live in Git</li>
+                        <li><i class="fas fa-code-pull-request" aria-hidden="true"></i> Every change starts on a feature branch</li>
+                        <li><i class="fas fa-ban" aria-hidden="true"></i> <code>main</code> can't be deleted or force-pushed</li>
+                    </ul>
+                    <span class="zone-foot mono">zivhadady/zivops</span>
+                </article>
+
+                <article class="zone zone-ci" data-zone="ci">
+                    <header><span class="zone-icon"><i class="fas fa-gears" aria-hidden="true"></i></span><div><span class="zone-step mono">02 · github actions</span><h3>CI on every push &amp; PR</h3></div></header>
+                    <ol class="zone-jobs mono">
+                        <li><span class="job-ok"></span> actions/checkout</li>
+                        <li><span class="job-ok"></span> setup Ruby 3.3 + Python 3.12</li>
+                        <li><span class="job-ok"></span> jekyll build (production)</li>
+                        <li><span class="job-run"></span> validate_links.py ./_site</li>
+                    </ol>
+                    <span class="zone-foot mono">workflow: validate-links.yml</span>
+                </article>
+
+                <article class="zone zone-gates" data-zone="gates">
+                    <header><span class="zone-icon zone-icon-gate"><i class="fas fa-shield-halved" aria-hidden="true"></i></span><div><span class="zone-step mono">03 · gates</span><h3>Nothing merges unchecked</h3></div></header>
+                    <ul>
+                        <li><i class="fas fa-circle-check" aria-hidden="true"></i> Required check: <em>Build &amp; Validate HTML Links</em></li>
+                        <li><i class="fas fa-code-pull-request" aria-hidden="true"></i> Pull request required to change <code>main</code></li>
+                        <li><i class="fas fa-arrows-rotate" aria-hidden="true"></i> Branch must be up to date first</li>
+                        <li><i class="fas fa-magnifying-glass" aria-hidden="true"></i> Image scan + SBOM <span class="tag-ref mono">reference</span></li>
+                    </ul>
+                    <span class="zone-foot mono">github ruleset · main</span>
+                </article>
+
+                <article class="zone zone-merge" data-zone="merge">
+                    <header><span class="zone-icon"><i class="fas fa-code-merge" aria-hidden="true"></i></span><div><span class="zone-step mono">04 · merge</span><h3>Branches converge on main</h3></div></header>
+                    <ul>
+                        <li><i class="fas fa-code-merge" aria-hidden="true"></i> Feature lanes merge only after all gates pass</li>
+                        <li><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Every change reviewable in a PR</li>
+                        <li><i class="fas fa-bolt" aria-hidden="true"></i> A push to <code>main</code> triggers CD</li>
+                    </ul>
+                    <span class="zone-foot mono">PR → main</span>
+                </article>
+
+                <article class="zone zone-deploy" data-zone="deploy">
+                    <header><span class="zone-icon zone-icon-ok"><i class="fas fa-rocket" aria-hidden="true"></i></span><div><span class="zone-step mono">05 · continuous delivery</span><h3>Deploy what was verified</h3></div></header>
+                    <ol class="zone-jobs mono">
+                        <li><span class="job-ok"></span> configure-pages</li>
+                        <li><span class="job-ok"></span> build + validate again</li>
+                        <li><span class="job-ok"></span> upload-pages-artifact</li>
+                        <li><span class="job-ok"></span> deploy-pages → github-pages</li>
+                    </ol>
+                    <p class="zone-note"><i class="fas fa-key" aria-hidden="true"></i> OIDC token, least-privilege permissions. Argo CD GitOps sync <span class="tag-ref mono">reference</span></p>
+                </article>
+
+                <article class="zone zone-observe" data-zone="observe">
+                    <header><span class="zone-icon zone-icon-ok"><i class="fas fa-chart-line" aria-hidden="true"></i></span><div><span class="zone-step mono">06 · observe</span><h3>Watch it, learn, repeat</h3></div></header>
+                    <ul>
+                        <li><i class="fas fa-lock" aria-hidden="true"></i> CSP + SRI enforced in the browser</li>
+                        <li><i class="fas fa-gauge-high" aria-hidden="true"></i> Prometheus &amp; Grafana dashboards <span class="tag-ref mono">reference</span></li>
+                        <li><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i> RCA feeds the next commit</li>
+                    </ul>
+                    <span class="zone-foot mono">zivhadady.github.io/zivops</span>
+                </article>
+            </div>
+
+            <div class="world-hint mono"><i class="fas fa-hand" aria-hidden="true"></i> drag to explore</div>
+            <svg class="world-minimap" viewBox="0 0 2640 900" aria-hidden="true">
+                <path class="mm-lane" d="M40 600 H2600"/>
+                <path class="mm-lane mm-lane-feat" d="M200 600 C270 600 270 700 340 700 H1400 C1475 700 1470 600 1540 600"/>
+                <path class="mm-lane mm-lane-fix" d="M420 600 C490 600 490 790 560 790 H1380 C1480 790 1480 600 1540 600"/>
+                <rect class="mm-zone" x="50" y="200" width="340" height="340" rx="30"/>
+                <rect class="mm-zone" x="490" y="200" width="340" height="340" rx="30"/>
+                <rect class="mm-zone" x="930" y="200" width="340" height="340" rx="30"/>
+                <rect class="mm-zone" x="1370" y="200" width="340" height="340" rx="30"/>
+                <rect class="mm-zone" x="1810" y="200" width="340" height="340" rx="30"/>
+                <rect class="mm-zone" x="2250" y="200" width="340" height="340" rx="30"/>
+                <rect class="mm-view" x="0" y="0" width="800" height="900" rx="20"/>
+            </svg>
+        </div>
+
+        <div class="world-legend mono" aria-hidden="true">
+            <span><i class="lg lg-queued"></i> queued</span>
+            <span><i class="lg lg-run"></i> running</span>
+            <span><i class="lg lg-gate"></i> gate</span>
+            <span><i class="lg lg-ok"></i> passed / live</span>
+        </div>
+    </div>
 
     <div class="controls-grid">
         <div class="control">
