@@ -26,7 +26,45 @@
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="background-grid" aria-hidden="true"></div>
+    <!-- Ambient background: build log + git graph. Purely decorative. -->
+    <div class="bg" aria-hidden="true">
+        <div class="bg-glow"></div>
+        <div class="bg-log-wrap">
+            <pre class="bg-log">{% for i in (1..2) %}[ci]  on: pull_request -> main
+[ci]  actions/checkout@v4
+[ci]  ruby/setup-ruby@v1  ruby 3.3  bundler-cache
+[ci]  actions/setup-python@v5  python 3.12
+[ci]  bundle exec jekyll build --destination ./_site
+[ci]  python validate_links.py ./_site
+[ci]  ok  markup and internal links valid
+[gate] ruleset main: pull request required
+[gate] required check: Build &amp; Validate HTML Links
+[gate] branch up to date with main
+[git] merge feat/* -> main
+[cd]  on: push -> main
+[cd]  actions/configure-pages@v5
+[cd]  jekyll build --baseurl /zivops
+[cd]  python validate_links.py ./_site
+[cd]  actions/upload-pages-artifact@v3
+[cd]  actions/deploy-pages@v4  env: github-pages
+[cd]  permissions: contents:read pages:write id-token:write
+[web] csp enforced  sri verified
+[web] live  zivhadady.github.io/zivops
+{% endfor %}</pre>
+        </div>
+        <svg class="bg-lanes" viewBox="0 0 400 1000" preserveAspectRatio="xMaxYMid meet">
+            <path id="bg-main" class="lane lane-main" d="M300 1000 V0"/>
+            <path id="bg-feat" class="lane lane-feat" d="M300 920 C300 860 210 860 210 800 V560 C210 500 300 500 300 440"/>
+            <path id="bg-fix" class="lane lane-fix" d="M300 640 C300 580 380 580 380 520 V270 C380 210 300 210 300 150"/>
+            <circle class="commit" cx="300" cy="960" r="6"/><circle class="commit" cx="300" cy="700" r="6"/>
+            <circle class="commit" cx="300" cy="440" r="8"/><circle class="commit" cx="300" cy="150" r="8"/>
+            <circle class="commit commit-feat" cx="210" cy="740" r="6"/><circle class="commit commit-feat" cx="210" cy="620" r="6"/>
+            <circle class="commit commit-fix" cx="380" cy="450" r="6"/><circle class="commit commit-fix" cx="380" cy="340" r="6"/>
+            <circle class="packet packet-main" r="5"><animateMotion dur="16s" repeatCount="indefinite"><mpath href="#bg-main"/></animateMotion></circle>
+            <circle class="packet packet-feat" r="5"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#bg-feat"/></animateMotion></circle>
+            <circle class="packet packet-fix" r="5"><animateMotion dur="11s" repeatCount="indefinite"><mpath href="#bg-fix"/></animateMotion></circle>
+        </svg>
+    </div>
 
     <header class="topbar">
         <nav class="nav" aria-label="Primary">
